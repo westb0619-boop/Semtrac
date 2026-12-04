@@ -103,53 +103,45 @@ select:disabled,button:disabled,input:disabled{cursor:not-allowed;opacity:.56}
   </div>
 
   <div class="card" id="c7">
-    <div class="ch"><h2 class="ct"><span class="num">7</span>列車条件（付帯案内：3項目）</h2><span class="bdg b-info" id="futaiBadge">設定可能</span></div>
+    <div class="ch"><h2 class="ct"><span class="num">7</span>列車条件</h2><span class="bdg b-info" id="futaiBadge">入力可能</span></div>
     <div id="futaiNotice"></div>
     <div class="sub">
-      <div class="subt"><span>① 先着・接続・通過待ち・優等誘導</span><button type="button" class="btn bo" id="addConn">+ 接続/通過待ち追加（最大2）</button></div>
-      <label class="chk"><input type="checkbox" id="firstArr" />終点まで先着する（③ 各駅停車案内時のみ）</label>
+      <div class="subt"><span>項目1：先着・接続・通過待ち</span><button type="button" class="btn bo" id="addConn">+ 接続/通過待ち追加（最大2）</button></div>
+      <label class="chk"><input type="checkbox" id="firstArr" />終点まで先着する（各駅停車時のみ）</label>
       <div id="connList"></div>
-      <div style="margin-top:8px;padding-top:8px;border-top:1px solid #e2e8f0">
-        <label class="chk"><input type="checkbox" id="guideB" />乗り換え不可能な後発列車あり（⑤-2 優等誘導B）</label>
-        <div id="guideBBox" class="box hid g2">
-          <div><label class="fl">後発種別</label><select id="guideBType"></select></div>
-          <div><label class="fl">後発行先</label><select id="guideBDest"></select></div>
-        </div>
-      </div>
     </div>
 
     <div class="sub">
-      <div class="subt"><span>② 終電車・直通先種別・着席案内</span></div>
-      <label class="chk"><input type="checkbox" id="lastTr" />この電車が終電車である（⑥）</label>
+      <div class="subt"><span>項目2：終電車・地下鉄線内の種別</span></div>
+      <label class="chk"><input type="checkbox" id="lastTr" />この電車が終電車である</label>
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
-        <label class="chk" style="margin:0"><input type="checkbox" id="lastConn" />途中・終着駅で終電車と接続（⑦ 最大3列車）</label>
+        <label class="chk" style="margin:0"><input type="checkbox" id="lastConn" />途中駅または終着駅で終電車と接続がある（最大3列車）</label>
         <button type="button" class="btn bo hid" id="addLastConn">+ 終電車追加</button>
       </div>
       <div id="lastConnList" class="hid"></div>
       <div style="margin-top:8px;padding-top:8px;border-top:1px solid #e2e8f0">
-        <label class="fl" for="metroType">地下鉄線内の種別（⑧）</label>
-        <select id="metroType"><option value="">案内なし</option><option value="各駅停車">各駅停車</option><option value="急行">急行</option><option value="Fライナー急行">Fライナー急行</option></select>
-        <p class="mut">※Fライナー快速急行時はFライナー急行固定</p>
+        <label class="fl" for="metroType">地下鉄線内の種別</label>
+        <select id="metroType"><option value="">直通なし・設定なし</option><option value="各駅停車">各駅停車</option><option value="急行">急行</option><option value="Fライナー急行">Fライナー急行</option></select>
+        <p class="mut" id="metroNote">※Fライナー快速急行の場合はFライナー急行になります</p>
       </div>
-      <div id="seatNote"></div>
     </div>
 
     <div class="sub">
-      <div class="subt"><span>③ 多層建て・車両解放案内</span><span class="bdg b-mut" id="splitBadge">対象外</span></div>
+      <div class="subt"><span>項目3：多層建て・車両切り離し</span><span class="bdg b-mut" id="splitBadge">対象外</span></div>
       <div id="splitBox" class="box hid">
         <div class="g2">
           <div><label class="fl">前の両数</label><select id="splitFC"><option value="0">0両</option><option value="2">2両</option><option value="4" selected>4両</option><option value="6">6両</option><option value="8">8両</option></select></div>
-          <div><label class="fl">前の行先</label><select id="splitFD"></select></div>
+          <div><label class="fl">前の行き先</label><select id="splitFD"></select></div>
           <div><label class="fl">後ろの両数</label><select id="splitBC"><option value="0">0両</option><option value="2">2両</option><option value="4" selected>4両</option><option value="6">6両</option><option value="8">8両</option></select></div>
-          <div><label class="fl">後ろの行先</label><select id="splitBD"></select></div>
+          <div><label class="fl">後ろの行き先</label><select id="splitBD"></select></div>
         </div>
         <p class="mut" id="splitNote"></p>
       </div>
-      <label class="chk" style="margin-top:8px"><input type="checkbox" id="uncouple" />車両を切り離す（⑫ 車両解放）</label>
+      <label class="chk" style="margin-top:8px"><input type="checkbox" id="uncouple" />途中駅または当駅で車両を切り離す</label>
       <div id="uncoupleBox" class="box hid g3">
         <div><label class="fl">位置</label><select id="uncPos"><option value="前">前</option><option value="後ろ" selected>後ろ</option></select></div>
         <div><label class="fl">両数</label><select id="uncCars"><option value="2両">2両</option><option value="4両" selected>4両</option><option value="6両">6両</option></select></div>
-        <div><label class="fl">場所</label><select id="uncPlace"></select></div>
+        <div><label class="fl">切り離し駅</label><select id="uncPlace"></select></div>
       </div>
     </div>
   </div>
@@ -167,7 +159,11 @@ select:disabled,button:disabled,input:disabled{cursor:not-allowed;opacity:.56}
         <div><label class="fl" for="manStop">駅を追加</label><select id="manStop"></select></div>
         <button type="button" class="btn bo" id="addStop" style="padding:8px">+ 停車駅を追加</button>
       </div>
-      <label class="chk" style="margin-top:8px"><input type="checkbox" id="over6" />7駅以上続く（6駅目を「〇〇の順に」にする）</label>
+      <div style="margin-top:8px">
+        <label class="chk"><input type="checkbox" id="headAll" />1駅目を「〇〇までの、各駅と、」で開始する</label>
+        <label class="chk"><input type="checkbox" id="tailAll" />最終駅を「〇〇から、各駅に停まります」で終了する</label>
+        <label class="chk"><input type="checkbox" id="over6" />7駅以上続く（6駅目を「〇〇の順に」にする）</label>
+      </div>
       <div class="pool" id="stopPool"></div>
     </div>
   </div>
@@ -269,9 +265,9 @@ const ALL_ST = [...new Set([...T_IKE,...T_TOS,...T_SAY,...T_YUR,...T_SHIN,...T_H
 
 const S = {
   lineId:"ikebukuro",st:"所沢",dir:"上り",pf:"3",cls:"停車列車",tp:"急行",dest:"池袋",through:false,cars:"10",
-  firstArr:false,conns:[],guideB:{on:false,tp:"急行",dest:"池袋"},lastTr:false,lastConnOn:false,lastConns:[],
+  firstArr:false,conns:[],lastTr:false,lastConnOn:false,lastConns:[],
   metro:"",splitFC:"4",splitFD:"三峰口",splitBC:"4",splitBD:"長瀞",uncOn:false,uncPos:"後ろ",uncCars:"4両",uncPlace:"当駅で",
-  ltdExtra:"",stops:[],manualStops:false,over6:false,lastRes:null,lastSplitName:""
+  ltdExtra:"",stops:[],manualStops:false,headAll:false,tailAll:false,over6:false,lastRes:null,lastSplitName:""
 };
 
 const lineCfg = (id=S.lineId) => LINES.find(l=>l.id===id)||LINES[0];
@@ -395,7 +391,9 @@ function getPath(lid, st, dir, destId) {
 }
 
 function isStop(st, tp, sys, extra) {
-  if (["各駅停車","拝島ライナー","S-TRAIN[平日]"].includes(tp)) return true;
+  if (tp==="各駅停車") return true;
+  if (tp==="拝島ライナー") return st==="西武新宿"||st==="高田馬場"||st==="小平"||T_HAI.includes(st);
+  if (tp==="S-TRAIN[平日]") return ["小手指","所沢","保谷","石神井公園","小竹向原"].includes(st);
   if (sys==="ike") {
     const i=T_IKE.indexOf(st);
     if (tp==="区間準急"||tp==="準急") return i===-1||i>=9||st==="練馬"||st==="池袋";
@@ -406,7 +404,7 @@ function isStop(st, tp, sys, extra) {
     if (tp.startsWith("快速急行")) return st==="新桜台"?false:(st==="小竹向原"||st==="練馬")?true:i===-1?["下山口","西武球場前"].includes(st):i>=25||["入間市","小手指","所沢","ひばりヶ丘","石神井公園","池袋"].includes(st);
     if (tp==="Fライナー快速急行") return ["飯能","入間市","小手指","所沢","ひばりヶ丘","石神井公園","練馬","小竹向原"].includes(st);
     if (["特急","トキイロエクスプレス","トキイロライナー"].includes(tp)) return ["池袋","所沢","入間市","飯能","横瀬","西武秩父","西武球場前",extra].includes(st);
-    if (tp==="S-TRAIN[休日]") return ["飯能","入間市","所沢","石神井公園","小竹向原"].includes(st);
+    if (tp==="S-TRAIN[休日]") return ["西武秩父","飯能","入間市","所沢","石神井公園","小竹向原"].includes(st);
   }
   if (sys==="shin") {
     const i=T_SHIN.indexOf(st);
@@ -428,8 +426,13 @@ function analyze() {
   const flags = path.map(st => (S.tp.startsWith("快速急行")&&lc.sys==="ike"&&st==="練馬") ? isM : isStop(st,S.tp,lc.sys,S.ltdExtra));
   const stops = path.filter((_,i)=>flags[i]), skip = flags.some(f=>!f);
   const conv = S.dir==="下り" && S.tp!=="各駅停車" && !tm.liner && !skip;
-  const lf = flags.lastIndexOf(false), tail = (lf!==-1 && lf<path.length-2) ? path[lf+1] : null;
-  return {path,flags,stops,tail,conv,effTp:conv?"各駅停車":S.tp};
+  const effTp = conv ? "各駅停車" : S.tp;
+  const spNext = ["特急","S-TRAIN[休日]","快速急行[新宿線系統]"].includes(effTp);
+  const f0 = flags.indexOf(false);
+  const headEnd = (!spNext && f0 >= 2) ? path[f0 - 1] : null;
+  const lf = flags.lastIndexOf(false);
+  const tail = (!spNext && lf !== -1 && lf < path.length - 2 && dm && dm.name !== "豊島園") ? path[lf + 1] : null;
+  return {path,flags,stops,headEnd,tail,conv,effTp};
 }
 
 function getMode() {
@@ -441,13 +444,13 @@ function getMode() {
   return {fixed:0,cond:0,simple:0,noPass:0,off38:0,off48:cls!=="停車列車"};
 }
 
-const futaiOff = () => (["西武新宿","高田馬場"].includes(S.st)&&S.tp==="拝島ライナー")||S.tp==="S-TRAIN[平日]";
+const condOff = () => (["西武新宿","高田馬場"].includes(S.st)&&S.tp==="拝島ライナー")||S.tp==="S-TRAIN[平日]";
 const omitTp = eff => eff==="各駅停車" && ((S.dir==="上り"&&OMIT_UP.has(S.st))||(S.dir==="下り"&&OMIT_DN.has(S.st)));
 function seatAuto() {
   if(S.tp!=="拝島ライナー") return null;
   const i = T_HAI.indexOf(S.st); if(i===-1) return null;
-  if(S.dir==="上り"&&i<=7) return {b:"⑨ 全席指定案内（拝島〜小平 上り）",t:"この電車は、全席指定です。指定券をお持ちでないお客様は、ご乗車いただけません。"};
-  if(S.dir==="下り"&&i<=6) return {b:"⑩ 全席自由案内（小平〜西武立川 下り）",t:"この電車には、乗車券のみでご乗車できます。"};
+  if(S.dir==="上り"&&i<=7) return "この電車は、全席指定です。指定券をお持ちでないお客様は、ご乗車いただけません。";
+  if(S.dir==="下り"&&i<=6) return "この電車には、乗車券のみでご乗車できます。";
   return null;
 }
 
@@ -459,7 +462,6 @@ function destOptsHtml(sel="") {
   return DGROUPS.map(g=>`<optgroup label="${g.lbl}">${g.items.map(i=>`<option value="${i.id}" ${sel===i.id?"selected":""}>${i.lbl}</option>`).join("")}</optgroup>`).join("");
 }
 
-// 接続駅または通過待ち駅・区間を発車した後の一番最初の停車駅を自動算出
 function inferStop(loc, tp, destId) {
   const sys = lineCfg().sys;
   const locSt = loc==="練馬→練馬高野台間" ? "練馬高野台" : loc==="練馬高野台→練馬間" ? "練馬" : loc;
@@ -488,6 +490,28 @@ function inferStop(loc, tp, destId) {
   return S.dir==="上り"?(sys==="ike"?"池袋":"西武新宿"):(sys==="ike"?"所沢":"本川越");
 }
 
+function hasCommonStopBeforePass(c) {
+  const lc = lineCfg();
+  const ourPath = getPath(S.lineId, S.st, S.dir, S.dest);
+  const otherPath = getPath(S.lineId, S.st, S.dir, c.dest);
+  const dmO = DMAP.get(c.dest);
+  const isMO = dmO && (["yur","fuk","sot"].includes(dmO.gk) || dmO.name === "小竹向原");
+  const stopCheckO = s => (c.tp.startsWith("快速急行") && lc.sys === "ike" && s === "練馬") ? isMO : isStop(s, c.tp, lc.sys, S.ltdExtra);
+  let limitIdx = ourPath.length;
+  if (c.st === "練馬高野台→練馬間" || c.st === "練馬→練馬高野台間") {
+    const idx = ourPath.indexOf(c.st === "練馬高野台→練馬間" ? "練馬" : "練馬高野台");
+    if (idx !== -1) limitIdx = idx;
+  } else {
+    const idx = ourPath.indexOf(c.st);
+    if (idx !== -1) limitIdx = idx;
+  }
+  for (let i = 0; i < limitIdx; i++) {
+    const st = ourPath[i];
+    if (otherPath.includes(st) && stopCheckO(st)) return true;
+  }
+  return false;
+}
+
 function renderConns() {
   $("addConn").disabled = S.conns.length>=2 || $("addConn").dataset.off==="1";
   if(!S.conns.length){$("connList").innerHTML=`<p class="mut">接続・通過待ち設定なし（最大2つ）。</p>`;return;}
@@ -498,26 +522,25 @@ function renderConns() {
     <div class="ic">
       <div class="ich"><span>接続・通過待ち ${i+1}</span><button type="button" class="btn bdn" data-rmc="${i}">削除</button></div>
       <div class="g3">
-        <div><label class="fl">区分</label><select data-cf="mode" data-i="${i}"><option value="connect" ${c.mode==="connect"?"selected":""}>乗り継ぎ/接続</option><option value="pass" ${c.mode==="pass"?"selected":""}>通過待ち</option></select></div>
+        <div><label class="fl">区分</label><select data-cf="mode" data-i="${i}"><option value="connect" ${c.mode==="connect"?"selected":""}>接続</option><option value="pass" ${c.mode==="pass"?"selected":""}>通過待ち</option></select></div>
         <div><label class="fl">${c.mode==="pass"?"通過待ち駅・区間":"接続駅"}</label><select data-cf="st" data-i="${i}">${mk(c.mode==="pass"?pOpts:CONN_ST,c.st)}</select></div>
-        <div><label class="fl">当駅後発ホーム</label><select data-cf="trk" data-i="${i}"><option value="">条件なし</option>${[1,2,3,4,5,6,7].map(n=>`<option value="${n}" ${c.trk===String(n)?"selected":""}>${n}番ホーム</option>`).join("")}</select></div>
+        <div><label class="fl">当駅後発ホーム</label><select data-cf="trk" data-i="${i}"><option value="">当駅に停車しない（条件なし）</option>${[1,2,3,4,5,6,7].map(n=>`<option value="${n}" ${c.trk===String(n)?"selected":""}>${n}番ホーム</option>`).join("")}</select></div>
       </div>
       <div class="g2" style="margin-top:6px">
-        <div><label class="fl">相手種別</label><select data-cf="tp" data-i="${i}">${tpO(c.tp)}</select></div>
-        <div><label class="fl">相手行先</label><select data-cf="dest" data-i="${i}">${destOptsHtml(c.dest)}</select></div>
+        <div><label class="fl">相手列車の種別</label><select data-cf="tp" data-i="${i}">${tpO(c.tp)}</select></div>
+        <div><label class="fl">相手列車の行き先</label><select data-cf="dest" data-i="${i}">${destOptsHtml(c.dest)}</select></div>
       </div>
-      ${c.mode==="connect"?`
-        <label class="chk" style="margin-top:6px;font-size:.82rem"><input type="checkbox" data-cf="term" data-i="${i}" ${c.term?"checked":""}/>この駅が自列車の終点（「終点、○○で」）</label>
-        <label class="chk" style="font-size:.82rem"><input type="checkbox" data-cf="ov" data-i="${i}" ${c.ov?"checked":""}/>終点・途中駅で接続する列車が、その先で他列車に接続・通過待ちがある（⑤-1 優等誘導A）</label>
+      ${c.mode==="connect" && !c.trk ?`
+        <label class="chk" style="margin-top:6px;font-size:.82rem"><input type="checkbox" data-cf="ov" data-i="${i}" ${c.ov?"checked":""}/>接続する列車が、その先で他列車と接続または通過待ちをする</label>
         ${c.ov?`<div class="box">
           <div class="g2">
-            <div><label class="fl">誘導形式</label><select data-cf="ovStyle" data-i="${i}"><option value="ahead" ${c.ovStyle==="ahead"?"selected":""}>途中駅で優等に乗換</option><option value="here" ${c.ovStyle==="here"?"selected":""}>当駅後発の優等を利用</option></select></div>
-            <div><label class="fl">${c.ovStyle==="here"?"当駅発車ホーム":"優等乗換駅"}</label>${c.ovStyle==="here"?`<select data-cf="ovHome" data-i="${i}">${[1,2,3,4,5,6,7].map(n=>`<option value="${n}" ${c.ovHome===String(n)?"selected":""}>${n}番ホーム</option>`).join("")}</select>`:`<select data-cf="ovSt" data-i="${i}">${mk(CONN_ST,c.ovSt)}</select>`}</div>
+            <div><label class="fl">追い越す列車への乗車駅</label><select data-cf="ovStyle" data-i="${i}"><option value="ahead" ${c.ovStyle==="ahead"?"selected":""}>途中の駅で乗り換え</option><option value="here" ${c.ovStyle==="here"?"selected":""}>当駅を後に発車</option></select></div>
+            <div><label class="fl">${c.ovStyle==="here"?"当駅の発車ホーム":"途中の乗換駅"}</label>${c.ovStyle==="here"?`<select data-cf="ovHome" data-i="${i}">${[1,2,3,4,5,6,7].map(n=>`<option value="${n}" ${c.ovHome===String(n)?"selected":""}>${n}番ホーム</option>`).join("")}</select>`:`<select data-cf="ovSt" data-i="${i}">${mk(CONN_ST,c.ovSt)}</select>`}</div>
           </div>
           <div class="g3" style="margin-top:6px">
-            <div><label class="fl">接続列車との接続/通過待ち駅</label><select data-cf="ovWait" data-i="${i}">${mk(pOpts,c.ovWait)}</select></div>
-            <div><label class="fl">優等種別</label><select data-cf="ovTp" data-i="${i}">${tpO(c.ovTp)}</select></div>
-            <div><label class="fl">優等行先</label><select data-cf="ovDest" data-i="${i}">${destOptsHtml(c.ovDest)}</select></div>
+            <div><label class="fl">先の接続・通過待ち駅</label><select data-cf="ovWait" data-i="${i}">${mk(pOpts,c.ovWait)}</select></div>
+            <div><label class="fl">追い越す列車の種別</label><select data-cf="ovTp" data-i="${i}">${tpO(c.ovTp)}</select></div>
+            <div><label class="fl">追い越す列車の行き先</label><select data-cf="ovDest" data-i="${i}">${destOptsHtml(c.ovDest)}</select></div>
           </div>
         </div>`:""}`:""}
     </div>`).join("");
@@ -534,15 +557,15 @@ function renderLastConns() {
       <div class="g3">
         <div><label class="fl">駅</label><select data-lf="st" data-i="${i}">${CONN_ST.map(s=>`<option value="${s}" ${lc.st===s?"selected":""}>${s}</option>`).join("")}</select></div>
         <div><label class="fl">種別</label><select data-lf="tp" data-i="${i}">${TYPES.map(t=>`<option value="${t.id}" ${lc.tp===t.id?"selected":""}>${t.jp}</option>`).join("")}</select></div>
-        <div><label class="fl">行先</label><select data-lf="dest" data-i="${i}">${destOptsHtml(lc.dest)}</select></div>
+        <div><label class="fl">行き先</label><select data-lf="dest" data-i="${i}">${destOptsHtml(lc.dest)}</select></div>
       </div>
-      <label class="chk" style="margin-top:5px;font-size:.8rem"><input type="checkbox" data-lf="say" data-i="${i}" ${lc.say?"checked":""}/>「終電車に」を付記</label>
+      <label class="chk" style="margin-top:5px;font-size:.8rem"><input type="checkbox" data-lf="say" data-i="${i}" ${lc.say?"checked":""}/>終電車であることを明示</label>
     </div>`).join("");
 }
 
 function renderSplit() {
   const dm=DMAP.get(S.dest), sp=dm&&SPLIT_D[dm.name];
-  $("splitBadge").textContent = sp?"多層建て対応":"対象外";
+  $("splitBadge").textContent = sp?"多層建て設定可":"対象外行き先";
   $("splitBadge").className = "bdg "+(sp?"b-ok":"b-mut");
   $("splitBox").classList.toggle("hid",!sp);
   if(!sp) return;
@@ -552,7 +575,7 @@ function renderSplit() {
   $("splitBD").innerHTML=ds.map(d=>`<option value="${d}" ${S.splitBD===d?"selected":""}>${d}</option>`).join("");
   $("splitFC").value=S.splitFC; $("splitBC").value=S.splitBC;
   const sum=+S.splitFC+ +S.splitBC, half=+S.cars/2;
-  $("splitNote").innerHTML = sum<half ? `<span style="color:var(--err);font-weight:700">合計${sum}両＜総両数の半分(${half}両)のため省略</span>` : `前後合計 ${sum}両（案内有効）`;
+  $("splitNote").innerHTML = sum<half ? `<span style="color:var(--err);font-weight:700">前後合計(${sum}両)が総両数の半分(${half}両)未満のため省略されます</span>` : `前後合計 ${sum}両`;
 }
 
 function updateUI() {
@@ -584,20 +607,28 @@ function updateUI() {
 
   const an=analyze();
   if(!S.manualStops) {
-    if(an.tail && an.stops.indexOf(an.tail)>=0 && an.stops.indexOf(an.tail)<6){ S.stops=an.stops.slice(0,an.stops.indexOf(an.tail)+1); S.over6=false; }
-    else if(an.stops.length>6){ S.stops=an.stops.slice(0,6); S.over6=true; }
-    else { S.stops=[...an.stops]; S.over6=false; }
+    let list=[...an.stops];
+    S.headAll=false; S.tailAll=false;
+    if(an.headEnd){
+      const hi=list.indexOf(an.headEnd);
+      if(hi>=0){ list=list.slice(hi); S.headAll=true; }
+    } else if(an.tail){
+      const ti=list.indexOf(an.tail);
+      if(ti>=0 && ti<6){ list=list.slice(0,ti+1); S.tailAll=true; }
+    }
+    if(list.length>6){ S.stops=list.slice(0,6); S.over6=true; }
+    else { S.stops=list; S.over6=false; }
   }
 
   const om=omitTp(an.effTp);
   $("tpBadge").textContent = off48?"入力不可":om?"種別省略":an.conv?"各駅停車扱い":"通常案内";
   $("tpBadge").className = "bdg "+(off48?"b-mut":(om||an.conv)?"b-warn":"b-info");
-  $("tpNotice").innerHTML = !off48&&an.conv?`<div class="al al-info">下りで終点まで通過駅がないため「各駅停車」として案内し、先着案内（③）が有効になります。</div>`:!off48&&om?`<div class="al al-info">規則により「各駅停車」の種別案内を省略します。</div>`:"";
+  $("tpNotice").innerHTML = !off48&&an.conv?`<div class="al al-info">下り方面で終点まで通過駅がないため「各駅停車」として扱います。</div>`:!off48&&om?`<div class="al al-info">規則により「各駅停車」の種別案内を省略します。</div>`:"";
 
-  const fOff = off48 || futaiOff();
+  const fOff = off48 || condOff();
   $("c7").classList.toggle("off",fOff);
-  $("futaiBadge").textContent = off48?"入力不可":futaiOff()?"付帯不可":"設定可能";
-  $("futaiNotice").innerHTML = !off48&&futaiOff()?`<div class="al al-warn" style="margin-bottom:8px">この駅・種別は付帯案内なしに設定されています。</div>`:"";
+  $("futaiBadge").textContent = off48?"入力不可":condOff()?"設定不可":"入力可能";
+  $("futaiNotice").innerHTML = !off48&&condOff()?`<div class="al al-warn" style="margin-bottom:8px">この駅・種別では列車条件を変更できません。</div>`:"";
   $("c7").querySelectorAll("input,select,button").forEach(x=>x.disabled=fOff);
   $("addConn").dataset.off = fOff?"1":"0";
   const canFA = !fOff && an.effTp==="各駅停車";
@@ -605,19 +636,16 @@ function updateUI() {
   if(!canFA && S.firstArr){S.firstArr=false;$("firstArr").checked=false;}
   if(!fOff && S.tp==="Fライナー快速急行"){S.metro="Fライナー急行";$("metroType").value="Fライナー急行";$("metroType").disabled=true;}
   else if(!fOff) $("metroType").disabled=false;
-  const sa = !fOff ? seatAuto() : null;
-  $("seatNote").innerHTML = sa ? `<div class="al al-info"><strong>${sa.b}</strong><br/>${sa.t}</div>` : "";
-  $("guideBBox").classList.toggle("hid",!S.guideB.on);
   renderConns(); renderLastConns(); renderSplit();
   $("uncoupleBox").classList.toggle("hid",!S.uncOn);
-  $("uncPlace").innerHTML = `<option value="当駅で">当駅で</option>`+ALL_ST.map(s=>`<option value="${s}で">${s}</option>`).join("");
+  $("uncPlace").innerHTML = `<option value="当駅で">当駅</option>`+ALL_ST.map(s=>`<option value="${s}で">${s}</option>`).join("");
   $("uncPlace").value = S.uncPlace;
   if(fOff) $("c7").querySelectorAll("input,select,button").forEach(x=>x.disabled=true);
 
   const noStops = off48 || ["各駅停車","拝島ライナー","S-TRAIN[平日]"].includes(an.effTp);
   $("c8").classList.toggle("off",noStops);
   $("stopsArea").classList.toggle("hid",noStops);
-  $("stopsBadge").textContent = noStops?"入力不可":`${S.stops.length}駅選択`;
+  $("stopsBadge").textContent = noStops?"入力不可":`${S.stops.length}項目`;
   $("ltdBox").classList.toggle("hid",noStops||S.tp!=="特急");
   if(!noStops&&S.tp==="特急"){
     const pool = lineCfg().sys==="shin"?["井荻","小平","田無"]:["秋津","稲荷山公園","高麗","武蔵横手","東吾野","吾野","西吾野","正丸","芦ヶ久保"];
@@ -626,9 +654,11 @@ function updateUI() {
   if(!noStops){
     const ps=an.path.length?an.path:ALL_ST;
     $("manStop").innerHTML=[...new Set([...ps,...ALL_ST])].map(s=>`<option value="${s}">${s}</option>`).join("");
-    $("stopsChips").innerHTML = S.stops.length?S.stops.map((s,i)=>`<span class="chip">${i+1}.${s}<button type="button" data-rms="${i}">×</button></span>`).join(""):`<span class="mut">停車駅未選択</span>`;
+    $("stopsChips").innerHTML = S.stops.length
+      ? S.stops.map((s,i)=>`<span class="chip">${i+1}.${s}${i===0&&S.headAll?"（までの各駅）":""}${i===S.stops.length-1&&S.tailAll?"（から各駅）":""}<button type="button" data-rms="${i}">×</button></span>`).join("")
+      : `<span class="mut">停車駅未選択</span>`;
     $("stopPool").innerHTML = ps.map(s=>`<button type="button" class="${S.stops.includes(s)?"sel":""}" data-qs="${s}">${s}</button>`).join("");
-    $("over6").checked=S.over6;
+    $("headAll").checked=S.headAll; $("tailAll").checked=S.tailAll; $("over6").checked=S.over6;
   }
 }
 
@@ -659,40 +689,53 @@ function build() {
   const en=`${pre} is arriving at ${single?"track":"track "+pf}. This train consists of ${S.cars} cars. Please stand behind the yellow warning blocks.`;
 
   const fu=[];
-  if(!futaiOff()){
+  if(!condOff()){
     if(S.lastTr) fu.push(`この電車は、${dm.name}行き、終電車です。`);
-    const sa=seatAuto(); if(sa) fu.push(sa.t);
+    const sa=seatAuto(); if(sa) fu.push(sa);
     if(SPLIT_D[dm.name] && (+S.splitFC+ +S.splitBC)>=+S.cars/2){
       const p=[]; if(+S.splitFC>0)p.push(`前の${S.splitFC}両は、${S.splitFD}行き`); if(+S.splitBC>0)p.push(`後ろの${S.splitBC}両は、${S.splitBD}行き`);
       if(p.length) fu.push(p.join("、")+"です。");
     }
     if(S.uncOn) fu.push(`この電車は、${S.uncPos}の${S.uncCars}を、${S.uncPlace}、切り離します。`);
-    const c4=[], tr=[];
+
+    const c4=[], tr=[], guideBs=[];
+    const lc=lineCfg();
+    const ourPath=getPath(S.lineId,S.st,S.dir,S.dest);
     S.conns.forEach(c=>{
       const ot=TMAP.get(c.tp)?.jp||c.tp, od=DMAP.get(c.dest)?.name||"";
       const target4 = inferStop(c.st, c.tp, c.dest);
       if(c.mode==="connect"){
-        if(c.ov){
-          const ovT=TMAP.get(c.ovTp)?.jp||c.ovTp, ovD=DMAP.get(c.ovDest)?.name||"";
-          const ovTarget = inferStop(c.ovWait, c.ovTp, c.ovDest);
-          tr.push(c.ovStyle==="here"?`${ovTarget}へ、お急ぎの方は、次に、${c.ovHome}番ホームから発車する、${ovT}を、ご利用ください。`:`${ovTarget}へ、お急ぎの方は、${c.ovSt}で、${ovT}、${ovD}行きに、お乗り換え下さい。`);
-        }
-        const isKod=S.lineId==="shinjuku"&&S.dir==="下り"&&c.st==="小平"&&["拝島","玉川上水","東大和市","武蔵砂川","西武立川","小川","萩山","多摩湖","八坂","拝島・多摩湖","玉川上水・多摩湖","西武立川・多摩湖"].includes(od);
-        if(isKod) tr.push(`この電車は、${c.st}で、${ot}、${od}行きに、接続します。`);
-        else {
-          if(c.trk) c4.push([target4,`${c.trk}番ホーム`,ot]);
-          tr.push(`この電車は、${c.term?"終点":"途中"}、${c.st}で、${ot}、${od}行きに、お乗り継ぎができます。`);
+        if(c.trk){
+          c4.push([target4,`${c.trk}番ホーム`,ot]);
+        } else {
+          if(c.ov){
+            const ovT=TMAP.get(c.ovTp)?.jp||c.ovTp, ovD=DMAP.get(c.ovDest)?.name||"";
+            const ovTarget = inferStop(c.ovWait, c.ovTp, c.ovDest);
+            tr.push(c.ovStyle==="here"?`${ovTarget}へ、お急ぎの方は、次に、${c.ovHome}番ホームから発車する、${ovT}を、ご利用ください。`:`${ovTarget}へ、お急ぎの方は、${c.ovSt}で、${ovT}、${ovD}行きに、お乗り換え下さい。`);
+          }
+          const isKod=S.lineId==="shinjuku"&&S.dir==="下り"&&c.st==="小平"&&["拝島","玉川上水","東大和市","武蔵砂川","西武立川","小川","萩山","多摩湖","八坂","拝島・多摩湖","玉川上水・多摩湖","西武立川・多摩湖"].includes(od);
+          if(isKod) tr.push(`この電車は、${c.st}で、${ot}、${od}行きに、接続します。`);
+          else {
+            const isTerm = (c.st === dm.name);
+            tr.push(`この電車は、${isTerm?"終点":"途中"}、${c.st}で、${ot}、${od}行きに、お乗り継ぎができます。`);
+          }
         }
       } else {
-        if(c.trk) c4.push([target4,`${c.trk}番ホーム`,ot]);
-        else tr.push(`この電車は、${c.st}で、${ot}の、通過待ちをします。`);
+        const stopAtCur = isStop(S.st, c.tp, lc.sys, S.ltdExtra);
+        const reachesTarget = ourPath.includes(target4);
+        const isTermTarget = (target4 === od);
+        if(c.trk && stopAtCur && !hasCommonStopBeforePass(c) && (!reachesTarget || isTermTarget)){
+          guideBs.push(`${ot}、${od}行きに、ご乗車の方は、${c.trk}番ホームで、お待ちください。`);
+        } else if(c.trk){
+          c4.push([target4,`${c.trk}番ホーム`,ot]);
+        }
       }
     });
     if(c4.length===1) fu.push(`${c4[0][0]}へ、お急ぎの方は、次に、${c4[0][1]}から発車する、${c4[0][2]}を、ご利用ください。`);
     else if(c4.length>=2) fu.push(`${c4[0][0]}へ、お急ぎの方は、次に、${c4[0][1]}から発車する、${c4[0][2]}を、${c4[1][0]}へ、お急ぎの方は、次に、${c4[1][1]}から発車する、${c4[1][2]}を、ご利用ください。`);
     tr.forEach(x=>fu.push(x));
     if(S.firstArr&&eff==="各駅停車") fu.push(`${dm.name}へ、お急ぎの方は、この電車をご利用ください。`);
-    if(S.guideB.on) fu.push(`${TMAP.get(S.guideB.tp)?.jp||S.guideB.tp}、${DMAP.get(S.guideB.dest)?.name||""}行きに、ご乗車の方は、${single?"このホーム":pf+"番ホーム"}で、お待ちください。`);
+    guideBs.forEach(x=>fu.push(x));
     if(S.lastConnOn&&S.lastConns.length) fu.push(`この電車は、${S.lastConns.slice(0,3).map(l=>`${l.st}で、${TMAP.get(l.tp)?.jp||l.tp}、${DMAP.get(l.dest)?.name||""}行き${l.say?"、終電車":""}`).join("に、")}に接続します。`);
     const mt=S.tp==="Fライナー快速急行"?"Fライナー急行":S.metro;
     if(mt) fu.push(`この電車は、${dm.gk==="yur"?"有楽町線内では":"副都心線内では"}、${mt}に、なります。`);
@@ -705,21 +748,25 @@ function build() {
     if(S.st==="石神井公園"&&S.pf==="1"&&S.tp==="S-TRAIN[休日]"&&Math.random()<0.01){np="お急ぎの方は、次に、次は";egg=true;}
     const spNext=["特急","S-TRAIN[休日]","快速急行[新宿線系統]"].includes(eff);
     const passedTerm=!isStop(dm.name,S.tp,lineCfg().sys,S.ltdExtra);
-    if(!S.over6&&sl.length===1&&last===dm.name) stTxt=`次は終点、${last}に、停まります。`;
-    else if((sl.length===1&&!S.over6)||(spNext&&sl.length>=1)) stTxt=`${np}、${sl[0]}に、停まります。`;
-    else {
-      const f0=an.flags.indexOf(false), lf=an.flags.lastIndexOf(false);
-      let tail = (!S.over6&&lf!==-1&&lf<an.path.length-2&&sl.includes(an.path[lf+1])) ? an.path[lf+1] : null;
-      if(tail){
-        const bef=sl.slice(0,sl.indexOf(tail));
-        stTxt=bef.length?`この電車は、${bef.join("、")}、${tail}、${tail}から、各駅に停まります。`:`この電車は、${tail}、${tail}から、各駅に停まります。`;
-      } else if(S.over6) stTxt=`この電車は、${sl.slice(0,-1).join("、")}、${last}の順に、停まります。`;
-      else if(passedTerm&&sl.length>=2&&last===dm.name) stTxt=`この電車は、${sl.slice(0,-1).join("、")}に、停まります。`;
-      else if(f0>=2){
-        const b=an.path[f0-1], bi=sl.indexOf(b);
-        if(bi>=1&&bi<sl.length-1){ const af=sl.slice(bi+1); stTxt=`この電車は、${b}までの、各駅と、${af.join("、")}に、停まります。`; }
-        else stTxt=`この電車は、${sl.join("、")}に、停まります。`;
-      } else stTxt=`この電車は、${sl.join("、")}に、停まります。`;
+
+    if(!S.over6&&!S.headAll&&!S.tailAll&&sl.length===1&&last===dm.name){
+      stTxt=`次は終点、${last}に、停まります。`;
+    } else if((sl.length===1&&!S.over6&&!S.headAll&&!S.tailAll)||(spNext&&sl.length>=1)){
+      stTxt=`${np}、${sl[0]}に、停まります。`;
+    } else if(S.headAll && sl.length>=2){
+      const first=`${sl[0]}までの、各駅と`, rest=sl.slice(1);
+      if(S.over6) stTxt=`この電車は、${first}、${rest.slice(0,-1).join("、")}、${last}の順に、停まります。`;
+      else if(passedTerm&&rest.length>=2&&last===dm.name) stTxt=`この電車は、${first}、${rest.slice(0,-1).join("、")}に、停まります。`;
+      else stTxt=`この電車は、${first}、${rest.join("、")}に、停まります。`;
+    } else if(S.tailAll){
+      const bef=sl.slice(0,-1);
+      stTxt=bef.length?`この電車は、${bef.join("、")}、${last}、${last}から、各駅に停まります。`:`この電車は、${last}、${last}から、各駅に停まります。`;
+    } else if(S.over6){
+      stTxt=`この電車は、${sl.slice(0,-1).join("、")}、${last}の順に、停まります。`;
+    } else if(passedTerm&&sl.length>=2&&last===dm.name){
+      stTxt=`この電車は、${sl.slice(0,-1).join("、")}に、停まります。`;
+    } else {
+      stTxt=`この電車は、${sl.join("、")}に、停まります。`;
     }
   }
   const fuT=fu.join(" "), segs=[jp,en,fuT,stTxt].filter(Boolean);
@@ -750,8 +797,6 @@ function init() {
   mkPills($("tpWrap"),"tp",TYPES.map(t=>[t.id,t.id]),S.tp);
   mkPills($("carsWrap"),"cars",["2","4","6","7","8","10"].map(n=>[n,n+"両"]),S.cars);
   $("dest").innerHTML=destOptsHtml(S.dest);
-  $("guideBType").innerHTML=TYPES.map(t=>`<option value="${t.id}">${t.jp}</option>`).join(""); $("guideBType").value=S.guideB.tp;
-  $("guideBDest").innerHTML=destOptsHtml(S.guideB.dest);
 
   $("line").onchange=()=>{S.lineId=$("line").value;setSt();S.manualStops=false;updateUI();};
   $("st").onchange=()=>{
@@ -771,7 +816,7 @@ function init() {
   $("addConn").onclick=()=>{
     if(S.conns.length>=2)return;
     const sh=lineCfg().sys==="shin", ds=sh?"上石神井":"練馬", dd=sh?"本川越":"飯能";
-    S.conns.push({mode:"connect",st:ds,trk:"",tp:"急行",dest:dd,term:false,ov:false,ovStyle:"ahead",ovSt:"石神井公園",ovHome:"5",ovWait:sh?"田無":"ひばりヶ丘",ovTp:"急行",ovDest:dd});
+    S.conns.push({mode:"connect",st:ds,trk:"",tp:"急行",dest:dd,ov:false,ovStyle:"ahead",ovSt:"石神井公園",ovHome:"5",ovWait:sh?"田無":"ひばりヶ丘",ovTp:"急行",ovDest:dd});
     renderConns();
   };
   $("connList").onclick=e=>{const b=e.target.closest("[data-rmc]");if(b){S.conns.splice(+b.dataset.rmc,1);renderConns();}};
@@ -781,8 +826,6 @@ function init() {
     if(f==="mode"){const q=S.dir==="上り"?"練馬高野台→練馬間":"練馬→練馬高野台間";c.st=c.mode==="pass"?q:CONN_ST[0];if(c.mode==="pass"&&!c.trk)c.trk="5";}
     renderConns();
   };
-  $("guideB").onchange=()=>{S.guideB.on=$("guideB").checked;$("guideBBox").classList.toggle("hid",!S.guideB.on);};
-  $("guideBType").onchange=()=>{S.guideB.tp=$("guideBType").value;}; $("guideBDest").onchange=()=>{S.guideB.dest=$("guideBDest").value;};
   $("lastTr").onchange=()=>{S.lastTr=$("lastTr").checked;};
   $("lastConn").onchange=()=>{S.lastConnOn=$("lastConn").checked;if(S.lastConnOn&&!S.lastConns.length)S.lastConns.push({st:"東村山",tp:"各駅停車",dest:"西武園",say:true});renderLastConns();};
   $("addLastConn").onclick=()=>{if(S.lastConns.length<3){S.lastConns.push({st:"小平",tp:"各駅停車",dest:"拝島",say:true});renderLastConns();}};
@@ -795,10 +838,12 @@ function init() {
   $("uncPos").onchange=()=>{S.uncPos=$("uncPos").value;}; $("uncCars").onchange=()=>{S.uncCars=$("uncCars").value;}; $("uncPlace").onchange=()=>{S.uncPlace=$("uncPlace").value;};
   $("ltdExtra").onchange=()=>{S.ltdExtra=$("ltdExtra").value;S.manualStops=false;updateUI();};
   $("autoStops").onclick=()=>{S.manualStops=false;updateUI();};
-  $("clrStops").onclick=()=>{S.manualStops=true;S.stops=[];S.over6=false;updateUI();};
+  $("clrStops").onclick=()=>{S.manualStops=true;S.stops=[];S.headAll=S.tailAll=S.over6=false;updateUI();};
   $("addStop").onclick=()=>{const s=$("manStop").value;if(!s)return;S.manualStops=true;if(S.stops.length>=6)S.over6=true;else if(!S.stops.includes(s))S.stops.push(s);updateUI();};
   $("stopsChips").onclick=e=>{const b=e.target.closest("[data-rms]");if(b){S.manualStops=true;S.stops.splice(+b.dataset.rms,1);updateUI();}};
   $("stopPool").onclick=e=>{const b=e.target.closest("[data-qs]");if(!b)return;S.manualStops=true;const s=b.dataset.qs,i=S.stops.indexOf(s);if(i>=0)S.stops.splice(i,1);else if(S.stops.length<6)S.stops.push(s);else S.over6=true;updateUI();};
+  $("headAll").onchange=()=>{S.manualStops=true;S.headAll=$("headAll").checked;if(S.headAll)S.tailAll=false;updateUI();};
+  $("tailAll").onchange=()=>{S.manualStops=true;S.tailAll=$("tailAll").checked;if(S.tailAll)S.headAll=false;updateUI();};
   $("over6").onchange=()=>{S.manualStops=true;S.over6=$("over6").checked;};
   $("genBtn").onclick=()=>showRes(build());
   $("copyBtn").onclick=()=>{
