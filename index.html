@@ -1190,10 +1190,10 @@ function build() {
     const spNext=["特急","S-TRAIN[休日]","快速急行[新宿線系統]"].includes(eff);
     const passedTerm=!stopsAtStationForDest(dm.name, S.tp, S.dest);
 
-    if(!S.over6&&!S.headAll&&!S.tailAll&&sl.length===1&&last===dm.name){
-      stTxt=`次は終点、${last}に、停まります。`;
-    } else if(spNext&&sl.length>=1){
+    if(spNext&&sl.length>=1){
       stTxt=`${np}、${sl[0]}に、停まります。`;
+    } else if(!S.over6&&!S.headAll&&!S.tailAll&&sl.length===1&&last===dm.name){
+      stTxt=`次は終点、${last}に、停まります。`;
     } else if(S.headAll && sl.length>=2){
       const first=`${sl[0]}までの、各駅と`, rest=sl.slice(1);
       if(S.over6) stTxt=`この電車は、${first}、${rest.slice(0,-1).join("、")}、${last}の順に、停まります。`;
