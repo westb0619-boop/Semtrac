@@ -156,6 +156,7 @@ select:disabled,button:disabled,input:disabled{cursor:not-allowed;opacity:.56}
 
   <div class="card" id="c8">
     <div class="ch"><h2 class="ct"><span class="num">8</span>停車駅リスト（最大6駅）</h2></div>
+    <div id="stopsNotice"></div>
     <div id="ltdBox" class="box hid" style="margin-bottom:8px"><label class="fl" for="ltdExtra">特急 臨時停車駅（1駅のみ）</label><select id="ltdExtra"></select></div>
     <div id="stopsArea">
       <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">
@@ -1152,11 +1153,13 @@ function updateUI() {
   $("uncPlace").value = S.uncPlace;
   if(fOff) $("c7").querySelectorAll("input,select,button").forEach(x=>x.disabled=true);
 
-  const noStops = off48 || ["各駅停車","拝島ライナー","S-TRAIN[平日]"].includes(an.effTp) || an.allStopsOnly || an.adjacentSkipStopped;
-  $("c8").classList.toggle("off", noStops && (off48 || S.tp!=="特急"));
+  const isTokorozawaJr = S.st === "所沢" && dmCur?.gk === "jr";
+  const noStops = off48 || isTokorozawaJr || ["各駅停車","拝島ライナー","S-TRAIN[平日]"].includes(an.effTp) || an.allStopsOnly || an.adjacentSkipStopped;
+  $("c8").classList.toggle("off", noStops && (off48 || isTokorozawaJr || S.tp!=="特急"));
+  $("stopsNotice").innerHTML = !off48 && isTokorozawaJr ? `<div class="al al-info" style="margin-bottom:8px">所沢駅でJR線直通の行き先を選択した場合、次駅案内は設定されません。</div>` : "";
   $("stopsArea").classList.toggle("hid",noStops);
-  $("ltdBox").classList.toggle("hid", off48 || S.tp!=="特急");
-  if(!off48 && S.tp==="特急"){
+  $("ltdBox").classList.toggle("hid", off48 || isTokorozawaJr || S.tp!=="特急");
+  if(!off48 && !isTokorozawaJr && S.tp==="特急"){
     const pool = lineCfg().sys==="shin"?["井荻","小平","田無"]:["秋津","稲荷山公園","高麗","武蔵横手","東吾野","吾野","西吾野","正丸","芦ヶ久保"];
     $("ltdExtra").innerHTML=`<option value="">なし</option>`+pool.map(s=>`<option value="${s}" ${S.ltdExtra===s?"selected":""}>${s}</option>`).join("");
   }
@@ -1250,7 +1253,7 @@ function build() {
         const stopAtCur = stopsAtStationForDest(S.st, c.tp, c.dest);
         const reachesTarget = ourPath.includes(target4);
         const isTermTarget = (target4 === od);
-        if(c.trk && stopAtCur && !hasCommonStopBeforePass(c) && (!reachesTarget || isTermTarget)){
+        if(c.trk && stopAtCur && (!reachesTarget || (!hasCommonStopBeforePass(c) && isTermTarget))){
           guideBs.push(`${ot}、${odJp}行きに、ご乗車の方は、${fmtHome(c.trk)}で、お待ちください。`);
         } else if(c.trk && target4 && !isNoFirstGuideTarget(target4, c.dest)){
           c4.push([target4,fmtHome(c.trk),ot]);
@@ -1271,8 +1274,9 @@ function build() {
     }
   }
 
+  const isTokorozawaJr = S.st === "所沢" && dm.gk === "jr";
   let stTxt="", egg=false;
-  if(!["各駅停車","拝島ライナー","S-TRAIN[平日]"].includes(eff) && !an.allStopsOnly && !an.adjacentSkipStopped && S.stops.length){
+  if(!isTokorozawaJr && !["各駅停車","拝島ライナー","S-TRAIN[平日]"].includes(eff) && !an.allStopsOnly && !an.adjacentSkipStopped && S.stops.length){
     const sl=S.stops.slice(0,6), last=sl[sl.length-1];
     let np="この駅を出ますと、次は";
     if(S.st==="石神井公園"&&S.pf==="1"&&S.tp==="S-TRAIN[休日]"&&Math.random()<0.01){np="お急ぎの方は、次に、次は";egg=true;}
