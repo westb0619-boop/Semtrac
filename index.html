@@ -78,12 +78,12 @@ select:disabled,button:disabled,input:disabled{cursor:not-allowed;opacity:.56}
   </div>
 
   <div class="card" id="c2">
-    <div class="ch"><h2 class="ct"><span class="num">2</span>番線</h2><span class="bdg b-mut" id="pfBadge">通常放送</span></div>
+    <div class="ch"><h2 class="ct"><span class="num">2</span>番線</h2></div>
     <div class="pills" id="pfWrap"></div><div id="pfNotice"></div>
   </div>
 
   <div class="card" id="c3">
-    <div class="ch"><h2 class="ct"><span class="num">3</span>列車区分</h2><span class="bdg b-info" id="clsBadge">入力可能</span></div>
+    <div class="ch"><h2 class="ct"><span class="num">3</span>列車区分</h2></div>
     <div class="pills" id="clsWrap"></div>
     <div id="clsNotice"></div>
     <div id="zouketsuWrap" class="box hid" style="margin-top:8px">
@@ -93,13 +93,14 @@ select:disabled,button:disabled,input:disabled{cursor:not-allowed;opacity:.56}
   </div>
 
   <div class="card" id="c4">
-    <div class="ch"><h2 class="ct"><span class="num">4</span>種別</h2><span class="bdg b-info" id="tpBadge">通常案内</span></div>
+    <div class="ch"><h2 class="ct"><span class="num">4</span>種別</h2></div>
     <div class="pills" id="tpWrap"></div><div id="tpNotice"></div>
   </div>
 
   <div class="card" id="c5">
-    <div class="ch"><h2 class="ct"><span class="num">5</span>行き先</h2><span class="bdg b-ok" id="destBadge">選択可能</span></div>
+    <div class="ch"><h2 class="ct"><span class="num">5</span>行き先</h2></div>
     <select id="dest"></select><div id="destErr"></div>
+    <p class="mut">「西武鉄道会社要覧2023」の路線図において「停車場」とされている駅、また直通先路線の駅、その他将来的に行先となるであろう駅を収録しています。</p>
   </div>
 
   <div class="card" id="c6">
@@ -108,7 +109,7 @@ select:disabled,button:disabled,input:disabled{cursor:not-allowed;opacity:.56}
   </div>
 
   <div class="card" id="c7">
-    <div class="ch"><h2 class="ct"><span class="num">7</span>列車条件</h2><span class="bdg b-info" id="futaiBadge">入力可能</span></div>
+    <div class="ch"><h2 class="ct"><span class="num">7</span>列車条件</h2></div>
     <div id="futaiNotice"></div>
     <div class="sub">
       <div class="subt"><span>項目1：先着・接続・通過待ち</span><button type="button" class="btn bo" id="addConn">+ 接続/通過待ち追加（最大2）</button></div>
@@ -154,7 +155,7 @@ select:disabled,button:disabled,input:disabled{cursor:not-allowed;opacity:.56}
   </div>
 
   <div class="card" id="c8">
-    <div class="ch"><h2 class="ct"><span class="num">8</span>停車駅リスト（最大6駅）</h2><span class="bdg b-info" id="stopsBadge">入力不可</span></div>
+    <div class="ch"><h2 class="ct"><span class="num">8</span>停車駅リスト（最大6駅）</h2></div>
     <div id="ltdBox" class="box hid" style="margin-bottom:8px"><label class="fl" for="ltdExtra">特急 臨時停車駅（1駅のみ）</label><select id="ltdExtra"></select></div>
     <div id="stopsArea">
       <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">
@@ -468,7 +469,7 @@ function getReachable(lid, st, dir) {
       for(let k=i-1;k>=0;k--) add(T_SHIN[k]==="所沢"?"shinjuku:所沢":T_SHIN[k]);
       if(i>=24)add("南入曽");
       if(i>=21)addA(["branch:小川","小川","鷹の台","恋ヶ窪","国分寺"]);
-      if(i>=22) addA(SAYAMA_DESTS); // 航空公園〜本川越の上りでは狭山線の行先を設定可能
+      if(i>=22) addA(SAYAMA_DESTS);
     } else {
       for(let k=i+1;k<T_SHIN.length;k++) add(T_SHIN[k]==="所沢"?"shinjuku:所沢":T_SHIN[k]);
       if(i<=23)add("南入曽");
@@ -514,7 +515,6 @@ function getPath(lid, st, dir, destId) {
   const isM = ["yur","fuk","sot"].includes(dm.gk)||dn==="小竹向原";
   let tn = dn==="拝島・多摩湖"?"拝島":dn==="玉川上水・多摩湖"?"玉川上水":dn==="西武立川・多摩湖"?"西武立川":dn==="武蔵丘"?"東飯能":dn==="正丸トンネル"?(dir==="下り"?"正丸":"芦ヶ久保"):dn==="南入曽"?(dir==="下り"?"新所沢":"入曽"):dn;
 
-  // 狭山線・西所沢 上り -> 新宿線直通 (所沢経由)
   if ((lid==="sayama" || (lid==="ikebukuro" && st==="西所沢")) && dir==="上り" && SHIN_MAIN_DESTS.includes(destId)) {
     const pre = st==="西武球場前" ? ["下山口","西所沢","所沢"] : st==="下山口" ? ["西所沢","所沢"] : ["所沢"];
     if (destId === "shinjuku:所沢") return pre;
@@ -523,7 +523,6 @@ function getPath(lid, st, dir, destId) {
     if (di >= 0 && di < 21) return [...pre, ...T_SHIN.slice(di, 21).reverse()];
   }
 
-  // 本川越〜航空公園 上り -> 狭山線直通 (所沢経由)
   if (lid==="shinjuku" && dir==="上り" && T_SHIN.indexOf(st)>=22 && SAYAMA_DESTS.includes(tn)) {
     const si = T_SHIN.indexOf(st);
     const ti = T_SAY.indexOf(tn);
@@ -961,12 +960,9 @@ function updateUI() {
   const m = getMode();
   const nishi10Lock = (S.st === "西所沢" && S.pf === "2" && S.cars === "10");
 
-  $("pfBadge").textContent = m.fixed?"簡易放送（固定）":m.cond?"条件付き簡易放送":S.pf==="棒線"?"棒線駅":"通常放送";
-  $("pfBadge").className = "bdg "+(m.fixed||m.cond?"b-warn":"b-mut");
   $("pfNotice").innerHTML = m.fixed?`<div class="al al-warn">この駅・番線は簡易放送のみです（3〜8入力不可）。</div>`:m.cond?`<div class="al al-warn">通過不可。停車列車選択時は簡易放送（4〜8入力不可）になります。</div>`:"";
 
   $("c3").classList.toggle("off",!!m.off38);
-  $("clsBadge").textContent = m.off38?"入力不可":"入力可能";
   document.querySelectorAll('input[name="cls"]').forEach(r=>{
     const blockStop = (nishi10Lock && r.value==="停車列車");
     r.disabled = !!m.off38 || (!!m.noPass && r.value==="通過列車") || blockStop;
@@ -1000,14 +996,13 @@ function updateUI() {
   const valid=getReachable(S.lineId,S.st,S.dir);
   const destErrMsg = getDestError(S.tp, S.dest, valid);
   if(!off48 && destErrMsg) {
-    $("destBadge").textContent="選択不可"; $("destBadge").className="bdg b-err";
     const validCandidate = pickPreferredValidDest(valid);
     $("destErr").innerHTML=`<div class="al al-err"><span>${destErrMsg}</span>${validCandidate?`<button type="button" class="btn bo" id="fixDest">有効駅を選択（${DMAP.get(validCandidate)?.name||validCandidate}）</button>`:""}</div>`;
     if(validCandidate){
       $("fixDest").onclick=()=>{S.dest=validCandidate;$("dest").value=validCandidate;S.manualStops=false;updateUI();};
     }
   } else {
-    $("destBadge").textContent=off48?"入力不可":"選択可能"; $("destBadge").className="bdg "+(off48?"b-mut":"b-ok"); $("destErr").innerHTML="";
+    $("destErr").innerHTML="";
   }
 
   const an=analyze();
@@ -1028,13 +1023,10 @@ function updateUI() {
   }
 
   const om=omitTp(an.effTp);
-  $("tpBadge").textContent = off48?"入力不可":om?"種別省略":an.conv?"各駅停車扱い":"通常案内";
-  $("tpBadge").className = "bdg "+(off48?"b-mut":(om||an.conv)?"b-warn":"b-info");
   $("tpNotice").innerHTML = !off48&&an.conv?`<div class="al al-info">下り方面で終点まで通過駅がないため「各駅停車」として扱います。</div>`:!off48&&om?`<div class="al al-info">規則により種別案内を省略します。</div>`:"";
 
   const fOff = off48 || condOff();
   $("c7").classList.toggle("off",fOff);
-  $("futaiBadge").textContent = off48?"入力不可":condOff()?"設定不可":"入力可能";
   $("futaiNotice").innerHTML = !off48&&condOff()?`<div class="al al-warn" style="margin-bottom:8px">この駅・種別では列車条件を変更できません。</div>`:"";
   $("c7").querySelectorAll("input,select,button").forEach(x=>x.disabled=fOff);
   $("addConn").dataset.off = fOff?"1":"0";
@@ -1076,11 +1068,6 @@ function updateUI() {
   const noStops = off48 || ["各駅停車","拝島ライナー","S-TRAIN[平日]"].includes(an.effTp) || an.allStopsOnly || an.adjacentSkipStopped;
   $("c8").classList.toggle("off", noStops && (off48 || S.tp!=="特急"));
   $("stopsArea").classList.toggle("hid",noStops);
-  $("stopsBadge").textContent = off48 ? "入力不可"
-    : (an.effTp==="各駅停車"||an.allStopsOnly) ? "各駅停車区間のため入力不可"
-    : an.adjacentSkipStopped ? "隣駅停車のため次駅案内なし"
-    : (an.effTp==="拝島ライナー"||an.effTp==="S-TRAIN[平日]") ? "案内なし"
-    : `${S.stops.length}項目${S.over6?"（7駅以上）":""}`;
   $("ltdBox").classList.toggle("hid", off48 || S.tp!=="特急");
   if(!off48 && S.tp==="特急"){
     const pool = lineCfg().sys==="shin"?["井荻","小平","田無"]:["秋津","稲荷山公園","高麗","武蔵横手","東吾野","吾野","西吾野","正丸","芦ヶ久保"];
