@@ -428,7 +428,8 @@ const IKE_ONLY_TP = new Set(["快速急行[池袋線系統]","Fライナー快�
 const S = {
   lineId:"ikebukuro",st:"所沢",dir:"上り",pf:"3",cls:"停車列車",zouketsu:false,tp:"急行",dest:"池袋",cars:"10",
   firstArr:false,conns:[],lastTr:false,lastConnOn:false,lastConns:[],
-  metro:"",splitFC:"4",splitFD:"三峰口",splitBC:"4",splitBD:"長瀞",uncOn:false,uncPos:"後ろ",uncCars:"4両",uncPlace:"小手指で",
+  metro:"",metroAuto:false,lastMetroGk:"",lastWasFLiner:false,
+  splitFC:"4",splitFD:"三峰口",splitBC:"4",splitBD:"長瀞",uncOn:false,uncPos:"後ろ",uncCars:"4両",uncPlace:"小手指で",
   ltdExtra:"",stops:[],manualStops:false,headAll:false,tailAll:false,over6:false,lastRes:null,lastSplitName:""
 };
 
@@ -813,7 +814,8 @@ function analyze() {
   if (!spNext && lf !== -1 && lf < path.length - 2 && dm && dm.name !== "豊島園") {
     const cand = path[lf + 1];
     const isTakadanobabaEnd = (S.dir === "上り" && cand === "高田馬場" && dm.name === "西武新宿");
-    if (!isTakadanobabaEnd) tail = cand;
+    const isNerimaMetroEnd = (S.dir === "上り" && cand === "練馬" && (dm.name === "小竹向原" || ["yur","fuk","sot"].includes(dm.gk)));
+    if (!isTakadanobabaEnd && !isNerimaMetroEnd) tail = cand;
   }
   return {path,flags,stops,headEnd,tail,conv,effTp,allStopsOnly,adjacentSkipStopped};
 }
@@ -1201,19 +1203,49 @@ function updateUI() {
   if(showFANote) $("firstArrNote").textContent = "※終点までの区間に優等列車と対面で接続できる駅がないため設定できません";
 
   const subwayAllowed = !fOff && isSubwayThroughDest(dmCur);
+  const curGk = subwayAllowed ? dmCur.gk : "";
+  const metroOpts = [
+    `<option value="">直通なし・設定なし</option>`,
+    `<option value="各駅停車">各駅停車</option>`,
+    ...(curGk === "yur" ? [`<option value="準急">準急</option>`] : []),
+    `<option value="急行">急行</option>`,
+    `<option value="Fライナー急行">Fライナー急行</option>`
+  ];
+  $("metroType").innerHTML = metroOpts.join("");
+
   if (!subwayAllowed) {
     S.metro = "";
+    S.metroAuto = false;
+    S.lastMetroGk = "";
+    S.lastWasFLiner = false;
     $("metroType").value = "";
     $("metroType").disabled = true;
     $("metroNote").textContent = "※地下鉄方面（有楽町線・副都心線・東横線・MM線・相鉄線）に直通する行き先の場合のみ選択可能です";
   } else if (S.tp === "Fライナー快速急行") {
     S.metro = "Fライナー急行";
+    S.lastMetroGk = curGk;
+    S.lastWasFLiner = true;
     $("metroType").value = "Fライナー急行";
     $("metroType").disabled = true;
     $("metroNote").textContent = "※Fライナー快速急行の場合は自動的にFライナー急行になります";
   } else {
+    if (S.lastWasFLiner) {
+      S.metro = (curGk === "yur") ? "各駅停車" : "";
+      S.metroAuto = (curGk === "yur");
+    } else if (curGk === "yur" && S.lastMetroGk !== "yur") {
+      S.metro = "各駅停車";
+      S.metroAuto = true;
+    } else if (curGk !== "yur" && (S.metro === "準急" || S.metroAuto)) {
+      S.metro = "";
+      S.metroAuto = false;
+    }
+    S.lastMetroGk = curGk;
+    S.lastWasFLiner = false;
+    $("metroType").value = S.metro;
     $("metroType").disabled = false;
-    $("metroNote").textContent = "※地下鉄線内の種別を選択してください";
+    $("metroNote").textContent = curGk === "yur"
+      ? "※有楽町線直通時はデフォルトで「各駅停車」になります（準急などへ変更可能）"
+      : "※地下鉄線内の種別を選択してください";
   }
 
   renderConns(); renderLastConns(); renderSplit();
@@ -1451,7 +1483,7 @@ function init() {
   $("addLastConn").onclick=()=>{if(S.lastConns.length<3){S.lastConns.push({st:"小平",tp:"各駅停車",dest:"拝島"});renderLastConns();}};
   $("lastConnList").onclick=e=>{const b=e.target.closest("[data-rmlc]");if(b){S.lastConns.splice(+b.dataset.rmlc,1);renderLastConns();}};
   $("lastConnList").onchange=e=>{const el=e.target,i=+el.dataset.i,f=el.dataset.lf;if(f&&S.lastConns[i])S.lastConns[i][f]=el.value;};
-  $("metroType").onchange=()=>{S.metro=$("metroType").value;};
+  $("metroType").onchange=()=>{S.metro=$("metroType").value;S.metroAuto=false;};
   $("splitFC").onchange=()=>{S.splitFC=$("splitFC").value;updateUI();}; $("splitFD").onchange=()=>{S.splitFD=$("splitFD").value;};
   $("splitBC").onchange=()=>{S.splitBC=$("splitBC").value;updateUI();}; $("splitBD").onchange=()=>{S.splitBD=$("splitBD").value;};
   $("uncouple").onchange=()=>{S.uncOn=$("uncouple").checked;$("uncoupleBox").classList.toggle("hid",!S.uncOn);};
@@ -1496,7 +1528,7 @@ function init() {
     if("speechSynthesis" in window) speechSynthesis.cancel();
     Object.assign(S,{
       lineId:"ikebukuro",st:"所沢",dir:"上り",pf:"3",cls:"停車列車",zouketsu:false,tp:"急行",dest:"池袋",cars:"10",
-      firstArr:false,conns:[],lastTr:false,lastConnOn:false,lastConns:[],metro:"",
+      firstArr:false,conns:[],lastTr:false,lastConnOn:false,lastConns:[],metro:"",metroAuto:false,lastMetroGk:"",lastWasFLiner:false,
       splitFC:"4",splitFD:"三峰口",splitBC:"4",splitBD:"長瀞",uncOn:false,uncPos:"後ろ",uncCars:"4両",uncPlace:"小手指で",
       ltdExtra:"",stops:[],manualStops:false,headAll:false,tailAll:false,over6:false,lastRes:null,lastSplitName:""
     });
